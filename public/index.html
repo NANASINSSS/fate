@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Pillars — Your chart, down to the hour</title>
+<meta name="description" content="The Chinese four pillars system reads your birth chart down to the two-hour block you arrived in. Most astrology sorts eight billion people into twelve boxes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23F6F4EE'/><text x='16' y='24' font-size='21' text-anchor='middle' fill='%2317150F' font-family='Georgia,serif'>四</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="seal-mini">四柱</span>
+    <span class="en">Four Pillars</span>
+  </div>
+  <div class="topbar-right">EN &nbsp;·&nbsp; USD</div>
+</header>
+
+<main>
+
+<!-- ============ SCREEN 1 : INPUT ============ -->
+<section id="screen-intro" class="screen active">
+
+  <!-- the compass -->
+  <div class="hero-scene">
+    <div class="vrail vrail-l" aria-hidden="true"><span>观天之道</span><span>执天之行</span></div>
+    <div class="compass-stage">
+      <div class="compass-holder" id="hero-compass"></div>
+      <div class="compass-caption">
+        <span class="cc-left">罗盘</span>
+        <span class="cc-right" id="cc-bearing">子 · North · 000°</span>
+      </div>
+      <div class="compass-hint" id="compass-hint">Drag the plate to turn it</div>
+    </div>
+    <div class="vrail vrail-r" aria-hidden="true"><span>四柱推命</span><span>八字定盘</span></div>
+  </div>
+
+  <div class="wrap wrap-narrow hero-copy">
+    <p class="eyebrow"><span class="hz">八字</span> CHINESE FOUR PILLARS</p>
+    <h1>You are not<br><em>a sun sign.</em></h1>
+    <p class="lede">
+      Western astrology divides eight billion people into twelve boxes.
+      The four pillars divides them into <strong>roughly half a million</strong> —
+      and it goes down to the two-hour window you were born in.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <form id="birth-form" class="form-card" autocomplete="off">
+      <div class="rule-top"></div>
+      <h2>Your birth data</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-date">Date of birth</label>
+          <input type="date" id="f-date" required>
+        </div>
+
+        <div class="field" id="field-time">
+          <label for="f-time">Time of birth</label>
+          <input type="time" id="f-time" value="12:00">
+        </div>
+
+        <div class="field full">
+          <label class="checkline">
+            <input type="checkbox" id="f-notime">
+            I don't know my exact birth time
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="f-city">City of birth</label>
+          <select id="f-city"></select>
+        </div>
+
+        <div class="field">
+          <label for="f-sex">Sex at birth</label>
+          <select id="f-sex">
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label class="checkline">
+            <input type="checkbox" id="f-dst">
+            Daylight saving time was in effect (adds 1 hour)
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">
+        <span>Read my chart</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <p class="fineprint">
+        Free chart, no account. We use your birth data only to calculate it.
+      </p>
+    </form>
+  </div>
+
+  <div class="wrap">
+    <div class="foot">
+      <div class="yao-rule" aria-hidden="true">
+        <i></i><i></i><i class="broken"></i>
+      </div>
+      <p class="disc">
+        <b>For entertainment purposes only.</b> Four Pillars is a traditional
+        Chinese system of correspondence, not a science, and not a substitute for
+        medical, legal or financial advice. Nothing here predicts events.
+      </p>
+      <p class="sig">Four Pillars · MMXXVI</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SCREEN 2 : RESULT ============ -->
+<section id="screen-result" class="screen">
+  <div class="wrap">
+
+    <div class="result-head">
+      <button class="backlink" id="btn-back">← Another chart</button>
+      <p class="kicker"><span class="hz">命盘</span> YOUR FOUR PILLARS</p>
+      <h2 id="r-title">—</h2>
+      <div class="meta" id="r-meta"></div>
+    </div>
+
+    <!-- pillars -->
+    <div class="chart" id="chart"></div>
+
+    <!-- day master -->
+    <div class="block reveal">
+      <div class="block-head">
+        <span class="idx">01</span>
+        <h3>Day Master</h3>
+        <span class="hz-small">日主</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="dm-card">
+        <div class="dm-glyph" id="dm-glyph">—</div>
+        <div class="dm-text">
+          <div class="dm-title" id="dm-title">—</div>
+          <p class="dm-desc" id="dm-desc"></p>
+          <div class="dm-tags" id="dm-tags"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- elements -->
+    <div class="block reveal">
+      <div class="block-head">
+        <span class="idx">02</span>
+        <h3>The five elements</h3>
+        <span class="hz-small">五行</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="el-grid">
+        <div class="el-radar" id="radar"></div>
+        <div>
+          <div class="el-bars" id="el-bars"></div>
+          <div class="el-note" id="el-note"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- daily line -->
+    <div class="block reveal">
+      <div class="block-head">
+        <span class="idx">03</span>
+        <h3>Today</h3>
+        <span class="hz-small">今日</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="daily">
+        <div class="dlabel" id="d-date">—</div>
+        <blockquote id="d-line">—</blockquote>
+        <p class="dwhy" id="d-why"></p>
+        <span class="daily-seal" aria-hidden="true">日<br>签</span>
+      </div>
+    </div>
+
+    <!-- almanac -->
+    <div class="block reveal">
+      <div class="block-head">
+        <span class="idx">04</span>
+        <h3>The almanac</h3>
+        <span class="hz-small">黄历</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="almanac" id="almanac"></div>
+    </div>
+
+    <!-- reading -->
+    <div class="block reveal">
+      <div class="block-head">
+        <span class="idx">05</span>
+        <h3>The reading</h3>
+        <span class="hz-small">解盘</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="reading" id="reading"></div>
+    </div>
+
+    <!-- paywall -->
+    <div class="block reveal">
+      <div class="paywall">
+        <div class="pw-head">
+          <span class="pw-zh" aria-hidden="true">全解</span>
+          <h3>Unlock the full reading</h3>
+          <p>Twenty-two pages. Career timing, relationship pattern, the years that
+             will actually matter — written against your specific chart, not a
+             template with your name in it.</p>
+        </div>
+
+        <div class="plan">
+          <div class="plan-layout">
+            <div>
+              <div class="pname">Full report</div>
+              <p class="pdesc">One-time. PDF delivered instantly. Yours to keep.</p>
+            </div>
+          </div>
+          <div class="plan-right">
+            <div class="pprice">$4.99<small>one time</small></div>
+            <button class="pbtn" data-plan="report">Unlock</button>
+          </div>
+        </div>
+
+        <div class="plan featured">
+          <div class="plan-layout">
+            <div>
+              <div class="ptag">Most chosen</div>
+              <div class="pname">Annual <span class="badge">+ bracelet</span></div>
+              <p class="pdesc">Everything, all year. Plus the element bracelet
+                 cut to your chart, shipped once.</p>
+            </div>
+          </div>
+          <div class="plan-right">
+            <div class="pprice">$79<small>per year</small></div>
+            <button class="pbtn" data-plan="annual">Choose</button>
+          </div>
+        </div>
+
+        <div class="plan">
+          <div class="plan-layout">
+            <div>
+              <div class="pname">Monthly</div>
+              <p class="pdesc">Daily line, monthly timing notes. Cancel in two clicks.</p>
+            </div>
+          </div>
+          <div class="plan-right">
+            <div class="pprice">$9.99<small>per month</small></div>
+            <button class="pbtn" data-plan="monthly">Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- bracelet -->
+      <div class="bracelet" id="bracelet">
+        <div>
+          <div class="btitle" id="b-title">—</div>
+          <p class="bdesc" id="b-desc"></p>
+          <div class="bmeta" id="b-meta"></div>
+          <div class="bcta">
+            <div class="price" id="b-price">$29<small>add to order</small></div>
+            <button class="addbtn" id="b-add">Add to my order</button>
+          </div>
+        </div>
+        <div class="bead-art" id="b-art"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="wrap">
+    <div class="foot">
+      <div class="seal" aria-hidden="true">四柱<br>八字</div>
+      <p class="disc">
+        <b>For entertainment purposes only.</b> Four Pillars is a traditional
+        Chinese system of correspondence, not a science, and not a substitute for
+        medical, legal or financial advice. Nothing here predicts events.
+        Bracelet stones are decorative objects, not medical devices, and carry no
+        claimed health effects.
+      </p>
+      <p class="sig">Four Pillars · MMXXVI</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ LOADER ============ -->
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="loader-bg"></div>
+  <div class="loader-inner">
+    <div class="loader-compass" id="loader-compass"></div>
+    <div class="loader-copy">
+      <p class="loader-zh"><span>推</span><span>演</span></p>
+      <p class="loader-en">READING YOUR FOUR PILLARS</p>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/lunar.js"></script>
+<script src="compass.js"></script>
+<script src="luopan.js"></script>
+<script src="data.js"></script>
+<script src="almanac.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

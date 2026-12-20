@@ -1,0 +1,12 @@
+# deps
+node_modules/
+
+# screenshots produced by shoot.js / shot-*.js (large, regenerate locally)
+shots/
+
+# logs / editor / OS
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
