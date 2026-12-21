@@ -4,16 +4,16 @@
    ============================================================ */
 
 :root {
-  --paper:        #F5F2E9;
+  --paper:        #F5F1E8;
   --paper-2:      #EDE8DA;
   --paper-3:      #E4DECC;
-  --card:         #FBF9F3;
-  --ink:          #1A1712;
+  --card:         #FBF8F1;
+  --ink:          #1A1A1A;
   --ink-2:        #3E382D;
-  --muted:        #8B8375;
-  --hair:         #DAD3C0;
+  --muted:        #5E5A52;
+  --hair:         #D8D0BE;
   --hair-2:       #C6BCA5;
-  --cinnabar:     #A6301E;
+  --cinnabar:     #A52A2A;
   --cinnabar-2:   #8A2617;
   --ochre:        #96592F;
   --azurite:      #33566B;
@@ -1248,3 +1248,24 @@ select {
   .luopan-loading g[class^="ring-"] { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* --- upgrade: pricing preview, email capture, legal, a11y (design-token approach after Open Props; semantic restraint after Pico; seal-stamp motion, no heavy animation lib) --- */
+.pricing-preview{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px auto 6px;max-width:720px}
+.pricing-preview span{background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:9px 16px;font-size:14px}
+.fineprint.center{text-align:center}.fineprint a{color:var(--azurite)}
+.email-capture{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:26px}
+.email-capture h3{font-family:var(--serif);font-size:26px;margin-bottom:8px}
+.email-row{display:flex;gap:10px;margin:16px 0 8px;flex-wrap:wrap}
+.email-row input{flex:1;min-width:220px;font-size:16px;padding:13px 15px;border:1px solid var(--hair-2);border-radius:10px;background:#fff;color:var(--ink)}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:18px 0 8px}
+.footer-links a{color:var(--azurite);font-size:14px}
+input,select,button{font-size:16px} button,a{min-height:44px}
+:focus-visible{outline:3px solid var(--cinnabar);outline-offset:2px}
+.legal{max-width:720px;margin:0 auto;padding:48px 22px 80px}
+.legal h1{font-family:var(--serif);font-size:42px;margin:18px 0}
+.legal h2{font-family:var(--serif);font-size:24px;margin:30px 0 8px}
+.legal p,.legal li{margin:10px 0;color:var(--ink-2)}
+@keyframes seal-stamp{0%{transform:scale(1.6);opacity:0}60%{transform:scale(.96);opacity:1}100%{transform:scale(1)}}
+.daily-seal,.seal{animation:seal-stamp .5s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:780px){.email-row{flex-direction:column}.email-row .pbtn{width:100%}}

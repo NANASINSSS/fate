@@ -17,7 +17,7 @@
     <span class="seal-mini">四柱</span>
     <span class="en">Four Pillars</span>
   </div>
-  <div class="topbar-right">EN &nbsp;·&nbsp; USD</div>
+  <div class="topbar-right">Entertainment &amp; self-reflection</div>
 </header>
 
 <main>
@@ -98,9 +98,13 @@
         <span class="btn-arrow">→</span>
       </button>
       <p class="fineprint">
-        Free chart, no account. We use your birth data only to calculate it.
+        Free chart, no account. True-solar-time correction shown. For entertainment and self-reflection — not prediction.
       </p>
     </form>
+    <div class="pricing-preview" aria-label="Pricing preview">
+      <span><b>Full report</b> $4.99 once</span><span><b>Monthly</b> $9.99/mo</span><span><b>Annual + bracelet</b> $79/yr ($6.58/mo)</span>
+    </div>
+    <p class="fineprint center">Prices in USD. Subscriptions renew automatically until cancelled; cancel anytime. See <a href="refund.html">Refund policy</a>.</p>
   </div>
 
   <div class="wrap">
@@ -109,10 +113,11 @@
         <i></i><i></i><i class="broken"></i>
       </div>
       <p class="disc">
-        <b>For entertainment purposes only.</b> Four Pillars is a traditional
+        <b>For entertainment and self-reflection only.</b> Four Pillars is a traditional
         Chinese system of correspondence, not a science, and not a substitute for
         medical, legal or financial advice. Nothing here predicts events.
       </p>
+      <nav class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund &amp; Shipping</a><a href="contact.html">Contact</a></nav>
       <p class="sig">Four Pillars · MMXXVI</p>
     </div>
   </div>
@@ -206,6 +211,19 @@
       <div class="reading" id="reading"></div>
     </div>
 
+    <!-- email capture (frontend only; backend pending) -->
+    <div class="block reveal">
+      <form class="email-capture" id="email-capture">
+        <h3>Send this chart to your inbox</h3>
+        <p>Daily line and monthly timing notes are delivered by email. Leave an address so a subscription has somewhere to go.</p>
+        <div class="email-row">
+          <input type="email" id="f-email" placeholder="you@example.com" autocomplete="email" required>
+          <button type="submit" class="pbtn">Save my email</button>
+        </div>
+        <p class="fineprint" id="email-note">Preview build: your email is stored only in this browser for now and is not sent anywhere. Backend delivery is pending.</p>
+      </form>
+    </div>
+
     <!-- paywall -->
     <div class="block reveal">
       <div class="paywall">
@@ -221,7 +239,7 @@
           <div class="plan-layout">
             <div>
               <div class="pname">Full report</div>
-              <p class="pdesc">One-time. PDF delivered instantly. Yours to keep.</p>
+              <p class="pdesc">One-time payment. PDF delivered by email after checkout. No subscription, nothing renews.</p>
             </div>
           </div>
           <div class="plan-right">
@@ -233,14 +251,13 @@
         <div class="plan featured">
           <div class="plan-layout">
             <div>
-              <div class="ptag">Most chosen</div>
+              <div class="ptag">Best value</div>
               <div class="pname">Annual <span class="badge">+ bracelet</span></div>
-              <p class="pdesc">Everything, all year. Plus the element bracelet
-                 cut to your chart, shipped once.</p>
+              <p class="pdesc">Everything for 12 months, plus one element bracelet cut to your chart. Renews yearly until cancelled; cancel anytime and keep access to the end of the paid year.</p>
             </div>
           </div>
           <div class="plan-right">
-            <div class="pprice">$79<small>per year</small></div>
+            <div class="pprice">$79<small>per year · $6.58/mo</small></div>
             <button class="pbtn" data-plan="annual">Choose</button>
           </div>
         </div>
@@ -249,7 +266,7 @@
           <div class="plan-layout">
             <div>
               <div class="pname">Monthly</div>
-              <p class="pdesc">Daily line, monthly timing notes. Cancel in two clicks.</p>
+              <p class="pdesc">Daily line and monthly timing notes by email. Renews monthly until cancelled; cancel anytime, no further charges.</p>
             </div>
           </div>
           <div class="plan-right">
@@ -264,7 +281,7 @@
         <div>
           <div class="btitle" id="b-title">—</div>
           <p class="bdesc" id="b-desc"></p>
-          <div class="bmeta" id="b-meta"></div>
+          <div class="bmeta" id="b-meta"></div><p class="fineprint">Annual plan already includes one bracelet — this add-on is only for report/monthly orders or a second bracelet. Shipping calculated at checkout.</p>
           <div class="bcta">
             <div class="price" id="b-price">$29<small>add to order</small></div>
             <button class="addbtn" id="b-add">Add to my order</button>
@@ -280,12 +297,13 @@
     <div class="foot">
       <div class="seal" aria-hidden="true">四柱<br>八字</div>
       <p class="disc">
-        <b>For entertainment purposes only.</b> Four Pillars is a traditional
+        <b>For entertainment and self-reflection only.</b> Four Pillars is a traditional
         Chinese system of correspondence, not a science, and not a substitute for
         medical, legal or financial advice. Nothing here predicts events.
         Bracelet stones are decorative objects, not medical devices, and carry no
         claimed health effects.
       </p>
+      <nav class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund &amp; Shipping</a><a href="contact.html">Contact</a></nav>
       <p class="sig">Four Pillars · MMXXVI</p>
     </div>
   </div>
@@ -311,5 +329,8 @@
 <script src="data.js"></script>
 <script src="almanac.js"></script>
 <script src="app.js"></script>
+<script>
+document.getElementById('email-capture')?.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('f-email').value.trim();if(!v)return;try{localStorage.setItem('fp-email-preview',v)}catch(_){}document.getElementById('email-note').textContent='Saved in this browser for preview. Email delivery backend is pending — nothing was sent.';});
+</script>
 </body>
 </html>

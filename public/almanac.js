@@ -98,7 +98,10 @@ const ALMANAC = (function () {
     '伐木': 'Felling a tree',
     '掘井': 'Digging a well',
     '造庙': 'Building a shrine',
-    '诸事不宜': 'Nothing of consequence'
+    '诸事不宜': 'Nothing of consequence',
+    '安香':'Setting incense','出火':'Moving the hearth fire','安机械':'Installing machinery',
+    '定磉':'Setting foundation stones','开光':'Consecrating an object','入殓':'Placing the body',
+    '移柩':'Moving a coffin','破土':'Breaking earth','安葬':'Burial','祭祀':'Offerings'
   };
 
   /* 建除十二神 — the day's structural character */
@@ -126,9 +129,11 @@ const ALMANAC = (function () {
 
   /* ---------------- helpers ---------------- */
 
-  function tr(term) {
-    return TERMS[term] || term;          // fall back to the character itself
-  }
+  const DIR = {'正北':'North','东北':'Northeast','正东':'East','东南':'Southeast','正南':'South','西南':'Southwest','正西':'West','西北':'Northwest','北':'North','东':'East','南':'South','西':'West'};
+  const SPIRIT = {'天德':'Heavenly Virtue','月德':'Monthly Virtue','天恩':'Heavenly Grace','母仓':'Mother Storehouse','四相':'Four Phases','时德':'Hour Virtue','民日':'People\'s Day','月空':'Monthly Void','天马':'Heavenly Horse','天喜':'Heavenly Joy','天医':'Heavenly Doctor','天后':'Heavenly Queen','月煞':'Monthly Sha','月刑':'Monthly Punishment','月害':'Monthly Harm','大时':'Great Hour','大败':'Great Defeat','咸池':'Salt Pool','五虚':'Five Voids','八风':'Eight Winds','九空':'Nine Voids','九坎':'Nine Pits','九焦':'Nine Scorches','三丧':'Three Losses','鬼哭':'Ghost Crying','往亡':'Going to Loss','复日':'Returning Day','重日':'Double Day','血忌':'Blood Taboo','血支':'Blood Branch','五离':'Five Separations','归忌':'Return Taboo','天贼':'Heavenly Thief','触水龙':'Water Dragon','四废':'Four Wastes','四穷':'Four Exhaustions','四击':'Four Strikes','游祸':'Wandering Calamity','天火':'Heavenly Fire','地火':'Earthly Fire','独火':'Solitary Fire','劫煞':'Robbery Sha','灾煞':'Disaster Sha','岁煞':'Year Sha','岁破':'Year Breaker','大耗':'Great Drain','小耗':'Small Drain','死神':'Death Spirit','死气':'Death Qi','天吏':'Heavenly Clerk','致死':'Fatal','勾陈':'Curled Hook','玄武':'Dark Warrior','白虎':'White Tiger','朱雀':'Vermilion Bird','青龙':'Azure Dragon','明堂':'Bright Hall','金匮':'Golden Coffer','玉堂':'Jade Hall','天刑':'Heavenly Punishment','天牢':'Heavenly Prison','司命':'Life Governor'};
+  function tr(term) { return TERMS[term] || term; }
+  function trDir(s){ return DIR[s] ? DIR[s]+' ('+s+')' : s; }
+  function trSpirit(s){ return SPIRIT[s] ? SPIRIT[s]+' '+s : s; }
 
   function parseChong(desc) {
     /* "(丙辰)龙" -> { gz:'丙辰', animal:'Dragon', zhi:'辰' } */
@@ -185,14 +190,14 @@ const ALMANAC = (function () {
       luckType,
       yellow: luckType === '黄道',
       chong: parseChong(lunar.getDayChongDesc()),
-      sha: lunar.getDaySha(),
+      sha: trDir(lunar.getDaySha()),
       pengzu: [lunar.getPengZuGan(), lunar.getPengZuZhi()].filter(Boolean),
-      jiShen: (lunar.getDayJiShen() || []).slice(0, 6),
-      xiongSha: (lunar.getDayXiongSha() || []).slice(0, 6),
+      jiShen: (lunar.getDayJiShen() || []).slice(0, 6).map(trSpirit),
+      xiongSha: (lunar.getDayXiongSha() || []).slice(0, 6).map(trSpirit),
       pos: {
-        xi: lunar.getDayPositionXiDesc(),
-        cai: lunar.getDayPositionCaiDesc(),
-        fu: lunar.getDayPositionFuDesc()
+        xi: trDir(lunar.getDayPositionXiDesc()),
+        cai: trDir(lunar.getDayPositionCaiDesc()),
+        fu: trDir(lunar.getDayPositionFuDesc())
       },
       tai: lunar.getDayPositionTai(),
       hours
@@ -412,8 +417,8 @@ const ALMANAC = (function () {
               <span class="af-v is-xiong">${alm.xiongSha.join(' ')}</span></span>` : ''}
           </div>` : ''}
           ${alm.pengzu.length ? `<div class="af-row af-pengzu">
-            <span class="af-k">Pengzu</span>
-            <span class="af-v af-zh">${alm.pengzu.join('　')}</span>
+            <span class="af-k">Pengzu taboos</span>
+            <span class="af-v af-zh">${alm.pengzu.join(' · ')} <span class=\"af-note\">(classical Pengzu taboos, shown in the original)</span></span>
           </div>` : ''}
         </div>
 
