@@ -4,14 +4,21 @@
    PDF = browser print dialog ("Save as PDF") with @media print
    styles in style.css. No third-party PDF library.
    Free preview: cover + chart + character chapter.
-   Full report: all chapters, unlocked after Gumroad checkout
-   (placeholder until checkout is wired — never fakes payment).
+   Full report: all chapters, unlocked only after Gumroad
+   license-key verification succeeds (never fakes payment).
    ============================================================ */
 (function () {
   'use strict';
 
-  /* Gumroad product URL placeholder — replace when the product is live. */
-  var GUMROAD_REPORT_URL = ''; // e.g. 'https://yourname.gumroad.com/l/four-pillars-report'
+  var GUMROAD_REPORT_URL = 'https://howlstone58515.gumroad.com/l/qrpkjz';
+  /* TODO(owner): in Gumroad, open the product Content page, Insert ->
+     License key, then copy the product_id shown in that block here.
+     Products created on/after 2023-01-09 require product_id for
+     verification; product_permalink alone will not verify. */
+  var GUMROAD_PRODUCT_ID = '';
+  var GUMROAD_PRODUCT_PERMALINK = 'qrpkjz';
+  var LICENSE_STORAGE_KEY = 'fp_gumroad_license_key';
+  var licenseVerified = false;
 
   var TEN_GOD_EN = {
     '比肩': 'Companion', '劫财': 'Rival', '食神': 'Creator', '伤官': 'Rebel',
@@ -263,15 +270,18 @@
     var c = window.__chart;
     if (!c) return;
     ensureContainers();
+    var full = licenseVerified;
     var preview = document.getElementById('report-preview');
     preview.innerHTML =
-      '<div class="rp-preview-bar"><b>Full report — free preview</b>' +
-      '<span>Cover, chart and chapter openings are free. Unlock for every chapter + PDF download.</span>' +
-      '<button type="button" class="pbtn" id="rp-print-preview">Print / save preview as PDF</button></div>' +
-      buildReport(c, false);
+      '<div class="rp-preview-bar"><b>' + (full ? 'Full report — unlocked' : 'Full report — free preview') + '</b>' +
+      '<span>' + (full ? 'Every chapter is open. Print or save the complete report as PDF.'
+        : 'Cover, chart and chapter openings are free. Unlock for every chapter + PDF download.') + '</span>' +
+      '<button type="button" class="pbtn" id="rp-print-preview">' +
+      (full ? 'Print / save full report as PDF' : 'Print / save preview as PDF') + '</button></div>' +
+      buildReport(c, full);
     preview.hidden = false;
     preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    document.getElementById('rp-print-preview').addEventListener('click', function () { printReport(false); });
+    document.getElementById('rp-print-preview').addEventListener('click', function () { printReport(licenseVerified); });
   }
 
   function printReport(full) {
@@ -286,18 +296,74 @@
     window.print();
   }
 
+  function setLicenseNote(msg) {
+    var note = document.getElementById('license-note');
+    if (note) note.textContent = msg;
+  }
+
   function unlockClick() {
-    if (GUMROAD_REPORT_URL) {
-      window.open(GUMROAD_REPORT_URL, '_blank', 'noopener');
-    } else {
-      showPreview();
-      var note = document.getElementById('gumroad-note');
-      if (note) {
-        note.textContent = 'Checkout is being set up on Gumroad — the full report unlocks there for $4.99. ' +
-          'Enjoy the free preview below; nothing has been charged.';
-        note.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+    window.open(GUMROAD_REPORT_URL, '_blank', 'noopener');
+    setLicenseNote('Checkout opened on Gumroad ($4.99). After paying, come back here and enter the ' +
+      'license key from your Gumroad receipt to unlock every chapter.');
+    var input = document.getElementById('f-license-key');
+    if (input) input.focus();
+  }
+
+  /* Gumroad license verification is a public endpoint and Gumroad's
+     help centre confirms it can be called from the browser (CORS *).
+     increment_uses_count=false so re-checks never burn uses. */
+  function verifyLicense(key) {
+    var body = new URLSearchParams();
+    if (GUMROAD_PRODUCT_ID) body.set('product_id', GUMROAD_PRODUCT_ID);
+    else body.set('product_permalink', GUMROAD_PRODUCT_PERMALINK);
+    body.set('license_key', key);
+    body.set('increment_uses_count', 'false');
+    return fetch('https://api.gumroad.com/v2/licenses/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data };
+      });
+    });
+  }
+
+  function applyLicenseResult(key, result) {
+    var data = result.data || {};
+    var purchase = data.purchase || {};
+    if (result.status === 200 && data.success && !purchase.refunded &&
+        !purchase.disputed && !purchase.chargebacked) {
+      licenseVerified = true;
+      try { localStorage.setItem(LICENSE_STORAGE_KEY, key); } catch (e) { /* private mode */ }
+      setLicenseNote('License verified — full report unlocked. Thank you!');
+      if (window.__chart) showPreview();
+      return true;
     }
+    licenseVerified = false;
+    if (purchase.refunded || purchase.disputed || purchase.chargebacked) {
+      setLicenseNote('This purchase was refunded or disputed, so the full report stays locked. ' +
+        'If that is a mistake, contact us via the Contact page.');
+    } else if (result.status === 404) {
+      setLicenseNote('That license key could not be verified for this report. Check it against your ' +
+        'Gumroad receipt (including dashes) and try again.');
+    } else {
+      setLicenseNote('Verification is temporarily unavailable. Your key has not been charged or used — please try again in a moment.');
+    }
+    return false;
+  }
+
+  function licenseSubmit(ev) {
+    ev.preventDefault();
+    var input = document.getElementById('f-license-key');
+    var key = input ? input.value.trim() : '';
+    if (!key) { setLicenseNote('Paste the license key from your Gumroad receipt first.'); return; }
+    setLicenseNote('Verifying with Gumroad…');
+    verifyLicense(key).then(function (result) {
+      applyLicenseResult(key, result);
+    }).catch(function () {
+      setLicenseNote('Could not reach Gumroad to verify. Check your connection and try again — nothing has been charged.');
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -305,6 +371,24 @@
     if (previewBtn) previewBtn.addEventListener('click', showPreview);
     var unlockBtn = document.getElementById('btn-report-unlock');
     if (unlockBtn) unlockBtn.addEventListener('click', unlockClick);
+    var form = document.getElementById('license-form');
+    if (form) form.addEventListener('submit', licenseSubmit);
+    /* Returning buyer: re-verify the stored key with Gumroad rather
+       than trusting a local "paid" flag. */
+    var saved = null;
+    try { saved = localStorage.getItem(LICENSE_STORAGE_KEY); } catch (e) { /* ignore */ }
+    if (saved) {
+      var input = document.getElementById('f-license-key');
+      if (input) input.value = saved;
+      verifyLicense(saved).then(function (result) {
+        var data = result.data || {}, purchase = data.purchase || {};
+        if (result.status === 200 && data.success && !purchase.refunded &&
+            !purchase.disputed && !purchase.chargebacked) {
+          licenseVerified = true;
+          setLicenseNote('License verified — full report unlocked. Thank you!');
+        }
+      }).catch(function () { /* stay locked until verified */ });
+    }
   });
 
   globalThis.FP_REPORT = { buildReport: buildReport, showPreview: showPreview, printReport: printReport };

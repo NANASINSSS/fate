@@ -1271,3 +1271,6 @@ input,select,button{font-size:16px} button,a{min-height:44px}
   @page{margin:18mm}
 }
 @media (max-width:780px){.rp-cover h1{font-size:34px}.report-preview{padding:16px}.rp-table{font-size:12.5px}}
+.license-form{margin-top:22px;padding:20px;border:1px solid var(--hair);border-radius:14px}
+.license-form h3{margin:0 0 6px;font-family:var(--serif)}
+.license-form p{color:var(--ink-2);margin:0}

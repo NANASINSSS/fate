@@ -239,7 +239,7 @@
           <div class="plan-layout">
             <div>
               <div class="pname">Full report</div>
-              <p class="pdesc">One-time payment via Gumroad. Unlock every chapter and download the PDF instantly. No subscription, nothing renews.</p>
+              <p class="pdesc">One-time payment via Gumroad. After checkout, enter the license key from your Gumroad receipt below to unlock every chapter and download the PDF. No subscription, nothing renews.</p>
             </div>
           </div>
           <div class="plan-right">
@@ -276,6 +276,16 @@
           </div>
         </div>
       </div>
+
+      <form class="license-form" id="license-form">
+        <h3>Already bought it?</h3>
+        <p>Enter the license key from your Gumroad receipt to unlock the full report on this device.</p>
+        <div class="email-row">
+          <input type="text" id="f-license-key" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit" class="pbtn">Verify &amp; unlock</button>
+        </div>
+        <p class="fineprint" id="license-note"></p>
+      </form>
 
       <p class="fineprint" id="gumroad-note"></p>
     </div>
