@@ -235,11 +235,3 @@ const DAILY = {
   }
 };
 
-/* --- 手串材质（按喜用五行） --- */
-const BRACELET_MATERIAL = {
-  wood:  { stone:'Green Sandalwood & Moss Agate',  color:'#4C7355', zh:'木' },
-  fire:  { stone:'South Red Agate & Garnet',       color:'#A6301E', zh:'火' },
-  earth: { stone:'Amber & Yellow Jade',            color:'#B08033', zh:'土' },
-  metal: { stone:'Clear Quartz & Silver Obsidian', color:'#8C8C84', zh:'金' },
-  water: { stone:'Obsidian & Lapis Lazuli',        color:'#2C4759', zh:'水' }
-};

@@ -459,59 +459,6 @@
     }).join('');
   }
 
-  /* ---------------- rendering: bracelet ---------------- */
-
-  const BEAD_OFFSETS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
-
-  function renderBracelet(c) {
-    const f = c.strength.primary;
-    const m = BRACELET_MATERIAL[f];
-    const dmEl = GAN_ELEM[c.dayGan];
-    const deficient = ELEM_ORDER.filter(e => c.weights.pct[e] < 8);
-
-    $('#b-title').textContent =
-      `The ${ELEM_NAME[f]} bracelet — cut to your chart`;
-
-    const fPct = c.weights.pct[f];
-    const whyLine = fPct < 10
-      ? `Your chart runs lean on <b>${ELEM_NAME[f]}</b> — almost none of it.`
-      : c.strength.key === 'strong'
-        ? `Your chart is heavy in ${ELEM_NAME[dmEl].toLowerCase()}. <b>${ELEM_NAME[f]}</b> is what corrects it.`
-        : `<b>${ELEM_NAME[f]}</b> is the element that brings your chart back to balance.`;
-
-    $('#b-desc').innerHTML =
-      `${whyLine} The stones traditionally paired with ${ELEM_NAME[f].toLowerCase()}
-       are set in a single strand: <b>${m.stone}</b>. One printed card with your four
-       pillars, in the box.`;
-
-    $('#b-meta').innerHTML = [
-      m.stone, `${ELEM_ZH[f]} element`, '8 mm beads', '19 cm, adjustable',
-      deficient.length ? `balances ${deficient.map(e => ELEM_NAME[e]).join(' / ')}` : 'balances your chart'
-    ].map(t => `<span class="tag">${t}</span>`).join('');
-
-    /* bead art — one strand, dominant stone colour with a few accent beads */
-    const beads = [];
-    const cx = 68, cy = 74, r = 46;
-    for (let i = 0; i < 22; i++) {
-      const a = (i / 22) * Math.PI * 2 - Math.PI / 2;
-      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-      const accent = (i % 5 === 0);
-      beads.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${accent ? 6.4 : 5.2}"
-        fill="${accent ? ELEM_COLOR[dmEl] : m.color}"
-        stroke="rgba(0,0,0,.14)" stroke-width=".6"/>
-        <circle cx="${(x - 1.6).toFixed(1)}" cy="${(y - 1.8).toFixed(1)}" r="1.5"
-        fill="rgba(255,255,255,.32)"/>`);
-    }
-    $('#b-art').innerHTML = `
-      <svg viewBox="0 0 136 148" width="136" height="148">
-        ${beads.join('')}
-        <path d="M${cx},${cy + r + 6} q 21 ${0} 21 ${-18}" fill="none"/>
-        <text x="${cx}" y="${cy + 2}" text-anchor="middle"
-          font-family="'Iowan Old Style',Georgia,serif" font-size="20"
-          fill="${m.color}" opacity=".85">${ELEM_ZH[f]}</text>
-      </svg>`;
-  }
-
   /* ---------------- rendering: head ---------------- */
 
   function renderHead(c) {
@@ -546,7 +493,6 @@
     renderDaily(c);
     if (typeof ALMANAC !== 'undefined') ALMANAC.render(c);
     renderReading(c);
-    renderBracelet(c);
 
     $('#screen-intro').classList.remove('active');
     $('#screen-result').classList.add('active');
@@ -690,14 +636,11 @@
     document.querySelectorAll('[data-plan]').forEach(btn => {
       btn.addEventListener('click', () => {
         const p = btn.dataset.plan;
-        const label = { report:'Full report · $4.99', annual:'Annual + bracelet · $79', monthly:'Monthly · $9.99' }[p];
+        const label = { report:'Full report · $4.99', annual:'Annual · $79', monthly:'Monthly · $9.99' }[p];
         toast(`${label} — checkout not wired in this build.`);
       });
     });
 
-    $('#b-add').addEventListener('click', () => {
-      toast('Bracelet added to a test order — no checkout in this build.');
-    });
   }
 
   /* expose pure functions for testing / inspection */

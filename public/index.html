@@ -102,7 +102,7 @@
       </p>
     </form>
     <div class="pricing-preview" aria-label="Pricing preview">
-      <span><b>Full report</b> $4.99 once</span><span><b>Monthly</b> $9.99/mo</span><span><b>Annual + bracelet</b> $79/yr ($6.58/mo)</span>
+      <span><b>Full report</b> $4.99 once</span><span><b>Monthly</b> $9.99/mo</span><span><b>Annual</b> $79/yr ($6.58/mo)</span>
     </div>
     <p class="fineprint center">Prices in USD. Subscriptions renew automatically until cancelled; cancel anytime. See <a href="refund.html">Refund policy</a>.</p>
   </div>
@@ -117,7 +117,7 @@
         Chinese system of correspondence, not a science, and not a substitute for
         medical, legal or financial advice. Nothing here predicts events.
       </p>
-      <nav class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund &amp; Shipping</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund</a><a href="contact.html">Contact</a></nav>
       <p class="sig">Four Pillars · MMXXVI</p>
     </div>
   </div>
@@ -230,21 +230,22 @@
         <div class="pw-head">
           <span class="pw-zh" aria-hidden="true">全解</span>
           <h3>Unlock the full reading</h3>
-          <p>Twenty-two pages. Career timing, relationship pattern, the years that
-             will actually matter — written against your specific chart, not a
-             template with your name in it.</p>
+          <p>Eight chapters: character, work &amp; money, love, health, luck cycles
+             and element guidance — written against your specific chart, not a
+             template with your name in it. Preview it free first.</p>
         </div>
 
         <div class="plan">
           <div class="plan-layout">
             <div>
               <div class="pname">Full report</div>
-              <p class="pdesc">One-time payment. PDF delivered by email after checkout. No subscription, nothing renews.</p>
+              <p class="pdesc">One-time payment via Gumroad. Unlock every chapter and download the PDF instantly. No subscription, nothing renews.</p>
             </div>
           </div>
           <div class="plan-right">
             <div class="pprice">$4.99<small>one time</small></div>
-            <button class="pbtn" data-plan="report">Unlock</button>
+            <button class="pbtn" id="btn-report-unlock">Unlock</button>
+            <button class="pbtn pbtn-ghost" id="btn-report-preview" type="button">Free preview</button>
           </div>
         </div>
 
@@ -252,8 +253,8 @@
           <div class="plan-layout">
             <div>
               <div class="ptag">Best value</div>
-              <div class="pname">Annual <span class="badge">+ bracelet</span></div>
-              <p class="pdesc">Everything for 12 months, plus one element bracelet cut to your chart. Renews yearly until cancelled; cancel anytime and keep access to the end of the paid year.</p>
+              <div class="pname">Annual</div>
+              <p class="pdesc">Full report plus daily line and monthly timing notes for 12 months. Renews yearly until cancelled; cancel anytime and keep access to the end of the paid year.</p>
             </div>
           </div>
           <div class="plan-right">
@@ -276,19 +277,7 @@
         </div>
       </div>
 
-      <!-- bracelet -->
-      <div class="bracelet" id="bracelet">
-        <div>
-          <div class="btitle" id="b-title">—</div>
-          <p class="bdesc" id="b-desc"></p>
-          <div class="bmeta" id="b-meta"></div><p class="fineprint">Annual plan already includes one bracelet — this add-on is only for report/monthly orders or a second bracelet. Shipping calculated at checkout.</p>
-          <div class="bcta">
-            <div class="price" id="b-price">$29<small>add to order</small></div>
-            <button class="addbtn" id="b-add">Add to my order</button>
-          </div>
-        </div>
-        <div class="bead-art" id="b-art"></div>
-      </div>
+      <p class="fineprint" id="gumroad-note"></p>
     </div>
 
   </div>
@@ -299,11 +288,9 @@
       <p class="disc">
         <b>For entertainment and self-reflection only.</b> Four Pillars is a traditional
         Chinese system of correspondence, not a science, and not a substitute for
-        medical, legal or financial advice. Nothing here predicts events.
-        Bracelet stones are decorative objects, not medical devices, and carry no
-        claimed health effects.
+medical, legal or financial advice. Nothing here predicts events.
       </p>
-      <nav class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund &amp; Shipping</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund</a><a href="contact.html">Contact</a></nav>
       <p class="sig">Four Pillars · MMXXVI</p>
     </div>
   </div>
@@ -329,6 +316,7 @@
 <script src="data.js"></script>
 <script src="almanac.js"></script>
 <script src="app.js"></script>
+<script src="report.js"></script>
 <script>
 document.getElementById('email-capture')?.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('f-email').value.trim();if(!v)return;try{localStorage.setItem('fp-email-preview',v)}catch(_){}document.getElementById('email-note').textContent='Saved in this browser for preview. Email delivery backend is pending — nothing was sent.';});
 </script>
