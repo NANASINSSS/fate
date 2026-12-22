@@ -11,11 +11,10 @@
   'use strict';
 
   var GUMROAD_REPORT_URL = 'https://howlstone58515.gumroad.com/l/qrpkjz';
-  /* TODO(owner): in Gumroad, open the product Content page, Insert ->
-     License key, then copy the product_id shown in that block here.
+  /* Product ID from the Gumroad License key block (enabled 2026-12-22).
      Products created on/after 2023-01-09 require product_id for
-     verification; product_permalink alone will not verify. */
-  var GUMROAD_PRODUCT_ID = '';
+     verification; permalink below is only a fallback. */
+  var GUMROAD_PRODUCT_ID = 'u3zhIoDerst0-yBt_RTEyQ==';
   var GUMROAD_PRODUCT_PERMALINK = 'qrpkjz';
   var LICENSE_STORAGE_KEY = 'fp_gumroad_license_key';
   var licenseVerified = false;
